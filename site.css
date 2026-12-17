@@ -44,7 +44,7 @@ a { color: var(--herbe); }
 .entete { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); }
 .entete .cont { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
 .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-titre); font-weight: 600; font-size: 1.45rem; color: var(--sapin); white-space: nowrap; }
-.marque img { height: 52px; width: auto; }
+.marque img { height: 66px; width: auto; }
 .menu { display: flex; align-items: center; gap: 26px; }
 .menu a { color: var(--texte); text-decoration: none; font-weight: 700; }
 .menu a:hover { color: var(--herbe); }
@@ -165,7 +165,7 @@ a { color: var(--herbe); }
 @media (max-width: 700px) {
   .menu a:not(.btn) { display: none; }
   .menu .btn { display: none; }
-  .marque img { height: 42px; }
+  .marque img { height: 50px; }
   .marque { font-size: 1.2rem; }
   .hero { padding-top: 30px; }
   .sec { padding: 60px 0; }
