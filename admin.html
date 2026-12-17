@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Espace gestion – Demandes de rendez-vous</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+
+<header class="barre">
+  <div class="conteneur">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="" class="logo-img"><span data-cfg="entreprise">BM Paysages</span></a>
+    <nav><button class="bouton secondaire petit" id="btn-deco" hidden>Se déconnecter</button></nav>
+  </div>
+</header>
+
+<!-- Connexion -->
+<div class="conteneur" id="vue-connexion" hidden>
+  <form class="carte-form carte-connexion" id="form-connexion">
+    <h2>Espace gestion</h2>
+    <p style="color:var(--gris)">Connecte-toi pour voir et gérer les demandes de rendez-vous.</p>
+    <div class="champ"><label for="c-email">E-mail</label><input id="c-email" type="email" required autocomplete="username"></div>
+    <div class="champ"><label for="c-mdp">Mot de passe</label><input id="c-mdp" type="password" required autocomplete="current-password"></div>
+    <button class="bouton" type="submit" id="btn-connexion">Se connecter</button>
+    <div class="message-retour" id="retour-connexion" role="status"></div>
+  </form>
+</div>
+
+<!-- Demandes -->
+<div class="conteneur" id="vue-demandes" hidden>
+  <div class="admin-entete">
+    <h2 style="margin:0">Demandes de rendez-vous</h2>
+    <button class="bouton secondaire petit" id="btn-actualiser">↻ Actualiser</button>
+  </div>
+  <div class="onglets" id="onglets">
+    <button data-filtre="en_attente" class="actif">À traiter<span class="compte" id="n-en_attente">0</span></button>
+    <button data-filtre="validee">Validées<span class="compte" id="n-validee">0</span></button>
+    <button data-filtre="refusee">Refusées<span class="compte" id="n-refusee">0</span></button>
+    <button data-filtre="toutes">Toutes<span class="compte" id="n-toutes">0</span></button>
+  </div>
+  <div class="message-retour" id="retour-liste" role="status"></div>
+  <div class="liste" id="liste"></div>
+  <p style="height:40px"></p>
+</div>
+
+<div class="conteneur" id="vue-config" hidden>
+  <div class="carte-form carte-connexion">
+    <h2>Configuration incomplète</h2>
+    <p>Ouvre le fichier <b>config.js</b> et colle l'URL et la clé « anon public » de ton projet Supabase.</p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  var C = window.SITE_CONFIG || {};
+  document.querySelectorAll('[data-cfg]').forEach(function (el) {
+    var v = C[el.getAttribute('data-cfg')]; if (v) el.textContent = v;
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var vues = { connexion: $('vue-connexion'), demandes: $('vue-demandes'), config: $('vue-config') };
+  function montrer(nom) {
+    Object.keys(vues).forEach(function (k) { vues[k].hidden = (k !== nom); });
+    $('btn-deco').hidden = (nom !== 'demandes');
+  }
+
+  if (!window.supabase || !C.SUPABASE_URL || C.SUPABASE_URL.indexOf('XXXX') !== -1) { montrer('config'); return; }
+  var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+
+  var toutes = [];
+  var filtre = 'en_attente';
+
+  function retour(id, type, texte) {
+    var el = $(id); el.className = 'message-retour ' + (type || ''); el.textContent = texte || '';
+    if (!texte) el.style.display = 'none'; else el.style.display = '';
+  }
+
+  // ---------- Connexion ----------
+  $('form-connexion').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var b = $('btn-connexion'); b.disabled = true; b.textContent = 'Connexion…';
+    var r = await sb.auth.signInWithPassword({ email: $('c-email').value.trim(), password: $('c-mdp').value });
+    b.disabled = false; b.textContent = 'Se connecter';
+    if (r.error) { retour('retour-connexion', 'erreur', 'E-mail ou mot de passe incorrect.'); return; }
+    $('c-mdp').value = '';
+    retour('retour-connexion');
+    montrer('demandes'); charger();
+  });
+  $('btn-deco').addEventListener('click', async function () { await sb.auth.signOut(); toutes = []; $('liste').textContent = ''; montrer('connexion'); });
+
+  // ---------- Chargement ----------
+  async function charger() {
+    retour('retour-liste');
+    var r = await sb.from('demandes').select('*').order('created_at', { ascending: false });
+    if (r.error) { retour('retour-liste', 'erreur', 'Impossible de charger les demandes : ' + r.error.message); return; }
+    toutes = r.data || [];
+    afficher();
+  }
+  $('btn-actualiser').addEventListener('click', charger);
+  setInterval(function () { if (!vues.demandes.hidden && !document.activeElement.closest('.demande')) charger(); }, 60000);
+
+  $('onglets').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    filtre = b.getAttribute('data-filtre');
+    document.querySelectorAll('#onglets button').forEach(function (x) { x.classList.toggle('actif', x === b); });
+    afficher();
+  });
+
+  // ---------- Outils ----------
+  var LIBELLES = { en_attente: 'À traiter', validee: 'Validée', refusee: 'Refusée' };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function dateFr(iso, avecHeure) {
+    if (!iso) return '';
+    var d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
+    var o = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+    if (avecHeure) { o.hour = '2-digit'; o.minute = '2-digit'; }
+    return d.toLocaleDateString('fr-FR', o);
+  }
+  function telNorm(t) { var n = String(t || '').replace(/[^\d+]/g, ''); if (n.charAt(0) === '0') n = '+33' + n.slice(1); return n; }
+  function texteReponse(d) {
+    var ent = C.entreprise || '';
+    if (d.statut === 'validee') {
+      return 'Bonjour ' + d.nom + ', c\'est ' + ent + '. Votre rendez-vous (' + d.service + ') est confirmé' +
+        (d.rdv_confirme ? ' : ' + d.rdv_confirme : '') + '. À bientôt ! ' + (C.telephone || '');
+    }
+    if (d.statut === 'refusee') {
+      return 'Bonjour ' + d.nom + ', c\'est ' + ent + '. Merci pour votre demande (' + d.service + '). Malheureusement nous ne pouvons pas y donner suite pour le moment. Bonne journée. ' + (C.telephone || '');
+    }
+    return 'Bonjour ' + d.nom + ', c\'est ' + ent + ' suite à votre demande (' + d.service + '). ';
+  }
+  function info(parent, label, valeur) {
+    if (!valeur) return;
+    var p = el('div'); p.appendChild(el('b', null, label + ' : ')); p.appendChild(document.createTextNode(valeur)); parent.appendChild(p);
+  }
+
+  async function maj(id, champs, bouton) {
+    if (bouton) bouton.disabled = true;
+    var r = await sb.from('demandes').update(champs).eq('id', id).select();
+    if (bouton) bouton.disabled = false;
+    if (r.error || !r.data || !r.data.length) {
+      retour('retour-liste', 'erreur', 'La modification n\'a pas été enregistrée. ' + (r.error ? r.error.message : 'Vérifie que ton compte est bien administrateur.'));
+      return false;
+    }
+    var i = toutes.findIndex(function (x) { return x.id === id; });
+    if (i >= 0) toutes[i] = r.data[0];
+    afficher();
+    return true;
+  }
+
+  // ---------- Affichage ----------
+  function afficher() {
+    ['en_attente', 'validee', 'refusee'].forEach(function (s) {
+      $('n-' + s).textContent = toutes.filter(function (d) { return d.statut === s; }).length;
+    });
+    $('n-toutes').textContent = toutes.length;
+
+    var liste = $('liste'); liste.textContent = '';
+    var vis = toutes.filter(function (d) { return filtre === 'toutes' || d.statut === filtre; });
+    if (!vis.length) {
+      var v = el('div', 'vide', filtre === 'en_attente' ? 'Aucune nouvelle demande pour le moment. 🌿' : 'Rien ici pour le moment.');
+      if (!toutes.length) {
+        v.appendChild(el('p', null, 'Si tu as déjà reçu des demandes mais que rien ne s\'affiche, vérifie que tu as bien exécuté la ligne « insert into public.admins… » dans Supabase.'));
+      }
+      liste.appendChild(v); return;
+    }
+    vis.forEach(function (d) { liste.appendChild(carte(d)); });
+  }
+
+  function carte(d) {
+    var c = el('div', 'demande ' + d.statut);
+    var haut = el('div', 'haut');
+    var titre = el('div');
+    titre.appendChild(el('h3', null, d.nom));
+    titre.appendChild(el('small', null, 'Reçue le ' + dateFr(d.created_at, true)));
+    haut.appendChild(titre);
+    haut.appendChild(el('span', 'badge ' + d.statut, LIBELLES[d.statut] || d.statut));
+    c.appendChild(haut);
+
+    var infos = el('div', 'infos');
+    info(infos, 'Travaux', d.service);
+    info(infos, 'Téléphone', d.telephone);
+    info(infos, 'E-mail', d.email);
+    info(infos, 'Adresse', d.adresse);
+    info(infos, 'Date souhaitée', d.date_souhaitee ? dateFr(d.date_souhaitee) : 'Pas de préférence');
+    info(infos, 'Créneau', d.creneau);
+    if (d.statut === 'validee') info(infos, 'RDV confirmé', d.rdv_confirme || '—');
+    c.appendChild(infos);
+    if (d.message) c.appendChild(el('div', 'msg', d.message));
+
+    var a = el('div', 'actions');
+    if (d.statut === 'en_attente') {
+      var champ = el('input'); champ.placeholder = 'Date et heure du RDV (ex. mardi 6 janvier à 9h)'; champ.maxLength = 200;
+      var bv = el('button', 'bouton petit', '✓ Valider');
+      bv.addEventListener('click', function () { maj(d.id, { statut: 'validee', rdv_confirme: champ.value.trim() || null }, bv); });
+      var br = el('button', 'bouton rouge petit', '✕ Refuser');
+      br.addEventListener('click', function () { maj(d.id, { statut: 'refusee' }, br); });
+      a.append(champ, bv, br);
+    } else {
+      var bp = el('button', 'bouton secondaire petit', '↺ Remettre à traiter');
+      bp.addEventListener('click', function () { maj(d.id, { statut: 'en_attente' }, bp); });
+      a.appendChild(bp);
+    }
+    c.appendChild(a);
+
+    // Repondre au client
+    var rep = el('div', 'actions');
+    var tel = telNorm(d.telephone);
+    var msg = texteReponse(d);
+    var sms = el('a', 'bouton secondaire petit', '💬 SMS');
+    sms.href = 'sms:' + tel + '?body=' + encodeURIComponent(msg);
+    var appel = el('a', 'bouton secondaire petit', '📞 Appeler');
+    appel.href = 'tel:' + tel;
+    rep.append(sms, appel);
+    if (d.email) {
+      var mail = el('a', 'bouton secondaire petit', '✉️ E-mail');
+      mail.href = 'mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent('Votre demande – ' + (C.entreprise || '')) + '&body=' + encodeURIComponent(msg);
+      rep.appendChild(mail);
+    }
+    var bs = el('button', 'bouton secondaire petit', '🗑 Supprimer');
+    bs.style.marginLeft = 'auto';
+    bs.addEventListener('click', async function () {
+      if (!window.confirm('Supprimer définitivement la demande de ' + d.nom + ' ?')) return;
+      bs.disabled = true;
+      var r = await sb.from('demandes').delete().eq('id', d.id);
+      if (r.error) { bs.disabled = false; retour('retour-liste', 'erreur', 'Suppression impossible : ' + r.error.message); return; }
+      toutes = toutes.filter(function (x) { return x.id !== d.id; }); afficher();
+    });
+    rep.appendChild(bs);
+    c.appendChild(rep);
+    return c;
+  }
+
+  // ---------- Demarrage ----------
+  sb.auth.getSession().then(function (r) {
+    if (r.data && r.data.session) { montrer('demandes'); charger(); } else { montrer('connexion'); }
+  });
+})();
+</script>
+</body>
+</html>

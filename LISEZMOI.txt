@@ -1,0 +1,30 @@
+SITE BM PAYSAGES - INSTALLATION
+================================
+
+Fichiers :
+  index.html          -> le site pour tes clients (avec le formulaire de RDV)
+  admin.html          -> ton espace pour valider / refuser (bmpaysage.fr/admin.html)
+  site.css / site.js  -> le design et le fonctionnement de la page clients
+  style.css           -> le design de ton espace de gestion
+  images/             -> ton logo et tes photos de chantiers
+  config.js           -> TES INFOS (le seul fichier a modifier)
+  supabase_setup.sql  -> a coller une seule fois dans Supabase
+
+1. SUPABASE
+   a. supabase.com > New project > region Europe (Frankfurt ou Paris) > note le mot de passe de la base.
+   b. Menu "SQL Editor" > New query > colle TOUT supabase_setup.sql > Run.
+   c. Menu "Authentication" > "Users" > "Add user" > "Create new user" :
+      ton e-mail + un mot de passe solide (coche "Auto Confirm User").
+   d. Retour dans "SQL Editor" > New query > colle et execute cette ligne (avec ton e-mail) :
+      insert into public.admins (user_id) select id from auth.users where email = 'bmpaysagiste@gmail.com';
+   e. Securite en plus : "Authentication" > "Sign In / Providers" (ou "Settings")
+      > desactive "Allow new users to sign up".
+   f. "Project Settings" > "API" (ou "Data API" / "API Keys") : copie
+      - Project URL
+      - la cle "anon public" (JAMAIS la cle "service_role" ou "secret")
+
+2. CONFIG
+   Ouvre config.js avec le Bloc-notes, colle l'URL et la cle anon, verifie tes infos, enregistre.
+
+3. MISE EN LIGNE
+   Voir les explications de Claude (Netlify ou hebergement OVH).
