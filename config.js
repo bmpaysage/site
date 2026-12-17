@@ -8,6 +8,10 @@ window.SITE_CONFIG = {
   SUPABASE_URL: "https://mjmmmioiszwtowfnkhod.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_7R08NrukWxX9PHV9ofgWPQ_ebCCPbm-",
 
+  // --- Alerte par e-mail a chaque nouvelle demande (service gratuit FormSubmit) ---
+  // Laisse vide ("") pour desactiver.
+  email_alerte: "bmpaysagiste@gmail.com",
+
   // --- Ton entreprise ---
   entreprise: "BM Paysages",
   dirigeant: "Bastien Mathieu",

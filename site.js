@@ -84,6 +84,33 @@
     }
   } catch (e) { client = null; }
 
+
+  // Alerte e-mail au paysagiste (la demande est deja enregistree : si l'alerte echoue, rien n'est perdu)
+  function alerter(d) {
+    if (!C.email_alerte) return;
+    var corps = {
+      _subject: 'Nouvelle demande de RDV – ' + d.nom + ' (' + d.service + ')',
+      _template: 'table',
+      _captcha: 'false',
+      Nom: d.nom,
+      'Téléphone': d.telephone,
+      'E-mail': d.email || '—',
+      Adresse: d.adresse,
+      Travaux: d.service,
+      'Date souhaitée': d.date_souhaitee || 'Pas de préférence',
+      'Créneau': d.creneau,
+      Message: d.message || '—',
+      'Gérer la demande': location.href.replace(/[^\/]*$/, '') + 'admin.html'
+    };
+    try {
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(C.email_alerte), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(corps)
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   form.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     var val = function (id) { return $(id).value.trim(); };
@@ -103,6 +130,7 @@
     try {
       var res = await client.from('demandes').insert(donnees);
       if (res.error) throw res.error;
+      alerter(donnees);
       afficher('ok', '🌱 Demande envoyée ! On vous rappelle rapidement pour fixer la date.');
       form.reset();
     } catch (e) {

@@ -38,17 +38,18 @@
       </div>
       <ul class="atouts-mini">
         <li>Devis gratuit</li>
+        <li>💶 50 % de crédit d'impôt sur l'entretien</li>
         <li>Déchets verts évacués</li>
         <li>📍 <span data-cfg="zone">Gandelu et ses environs</span></li>
       </ul>
     </div>
     <div>
       <div class="compare" data-compare>
-        <img src="maison-apres.jpg" alt="Après : terrain tondu et dégagé devant la maison">
-        <img class="avant" src="maison-avant.jpg" alt="Avant : terrain envahi par les hautes herbes">
+        <img src="massif-apres.jpg" alt="Après : massif taillé et dégagé">
+        <img class="avant" src="massif-avant.jpg" alt="Avant : massif débordant et herbes sèches">
         <span class="tag tag-avant">Avant</span><span class="tag tag-apres">Après</span>
         <div class="ligne"></div><div class="poignee" aria-hidden="true">⇆</div>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : glissez pour voir la différence">
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer le massif avant et après : glissez pour voir la différence">
       </div>
       <p class="legende">Glissez pour voir la différence</p>
     </div>
@@ -63,6 +64,17 @@
       <p>Choisissez un service : on l'ajoute directement à votre demande de rendez-vous.</p>
     </div>
     <div class="services" id="services-liste"></div>
+  </div>
+</section>
+
+<section class="impot" id="credit-impot">
+  <div class="cont impot-grille">
+    <div class="impot-chiffre" aria-hidden="true">−50 %</div>
+    <div>
+      <h2>L'entretien de votre jardin vous revient deux fois moins cher</h2>
+      <p>Tonte, taille de haies, désherbage, débroussaillage : ces petits travaux de jardinage chez vous ouvrent droit à un <b>crédit d'impôt de 50 %</b> (services à la personne), dans la limite de 5 000 € de dépenses par an et par foyer. Une prestation de 100 € vous revient donc à 50 €.</p>
+      <p class="impot-note">Seuls les travaux d'entretien sont concernés. On vous précise sur chaque devis ce qui y a droit, selon les règles en vigueur.</p>
+    </div>
   </div>
 </section>
 
@@ -85,13 +97,13 @@
       </div>
       <div>
         <div class="compare" data-compare>
-          <img src="massif-apres.jpg" alt="Après : massif taillé et dégagé">
-          <img class="avant" src="massif-avant.jpg" alt="Avant : massif débordant et herbes sèches">
+          <img src="maison-apres.jpg" alt="Après : terrain tondu et dégagé devant la maison">
+          <img class="avant" src="maison-avant.jpg" alt="Avant : terrain envahi par les hautes herbes">
           <span class="tag tag-avant">Avant</span><span class="tag tag-apres">Après</span>
           <div class="ligne"></div><div class="poignee" aria-hidden="true">⇆</div>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparer le massif avant et après">
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer le terrain avant et après">
         </div>
-        <p class="legende">Massif taillé et remis en forme</p>
+        <p class="legende">Terrain laissé à l'abandon, remis au propre</p>
       </div>
     </div>
     <div class="galerie">
@@ -169,7 +181,7 @@
         <summary>Mentions légales et données personnelles</summary>
         <p><b>Éditeur :</b> <span data-cfg="entreprise"></span> – <span data-cfg="dirigeant"></span>, entrepreneur individuel – SIREN <span data-cfg="siren"></span> – <span data-cfg="adresse"></span>.</p>
         <p><b>Hébergement :</b> <span data-cfg="hebergeur"></span>. Données des demandes stockées via Supabase (région Europe).</p>
-        <p><b>Données personnelles :</b> les informations envoyées par le formulaire servent uniquement à traiter votre demande. Elles sont conservées au maximum 3 ans après le dernier contact. Vous pouvez demander leur consultation ou leur suppression en écrivant à <span data-cfg="email"></span>.</p>
+        <p><b>Données personnelles :</b> les informations envoyées par le formulaire servent uniquement à traiter votre demande. Une copie de votre demande est transmise par e-mail à l'entreprise via le service FormSubmit. Elles sont conservées au maximum 3 ans après le dernier contact. Vous pouvez demander leur consultation ou leur suppression en écrivant à <span data-cfg="email"></span>.</p>
       </details>
       <p>© <span id="annee"></span> <span data-cfg="entreprise"></span></p>
     </div>

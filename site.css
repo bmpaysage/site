@@ -180,3 +180,12 @@ a { color: var(--herbe); }
   }
   .barre-mobile .btn { justify-content: center; font-size: 1rem; padding: .7em 1em; }
 }
+
+/* Bandeau credit d'impot */
+.impot { background: var(--soleil); padding: 56px 0; }
+.impot-grille { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+.impot-chiffre { font-family: var(--font-titre); font-weight: 600; font-size: clamp(4rem, 11vw, 8rem); line-height: 1; color: var(--sapin); }
+.impot h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); }
+.impot p { max-width: 62ch; font-size: 1.1rem; }
+.impot-note { font-size: .95rem !important; opacity: .85; margin: 0; }
+@media (max-width: 700px) { .impot-grille { grid-template-columns: 1fr; gap: 10px; } }
