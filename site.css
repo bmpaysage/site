@@ -114,7 +114,9 @@ a { color: var(--vert); }
 /* --- Realisations --- */
 .paires { display: grid; gap: 40px; }
 .etape-titre { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 72px; }
-.etapes-photos { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; counter-reset: e; }
+.etapes-photos { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 14px 22px; align-items: start; counter-reset: e; }
+.etapes-photos { grid-template-rows: auto auto 1fr; }
+.etapes-photos .etape-finale { grid-column: 2; grid-row: 1 / span 3; }
 .etapes-photos li { counter-increment: e; }
 .etapes-photos img { width: 100%; height: auto; border-radius: 14px; }
 .etapes-photos span { display: block; margin-top: 10px; font-weight: 700; color: var(--nuit); }
@@ -215,7 +217,9 @@ a.carte-c:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,4
 @media (max-width: 980px) {
   .hero .intro-bloc, .rdv-grille, .materiel-grille { grid-template-columns: 1fr; }
   .services-cats, .etapes { grid-template-columns: 1fr; }
-  .etapes-photos { grid-template-columns: 1fr; }
+  .etapes-photos { grid-template-columns: 1fr; grid-template-rows: none; }
+  .etapes-photos .etape-finale { grid-column: auto; grid-row: auto; }
+  .etapes-photos .etape-finale img { max-height: 80vh; width: auto; margin: 0 auto; }
   .talus { grid-template-columns: 1fr 1fr; }
   .talus-texte { grid-column: 1 / -1; }
   .pied .cols { grid-template-columns: 1fr; }
@@ -237,7 +241,3 @@ a.carte-c:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,4
   .barre-mobile .btn { padding: .85em 1em; }
 }
 
-.c-qr { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; }
-.c-qr img { width: 96px; height: 96px; background: #fff; padding: 6px; border-radius: 12px; border: 1px solid var(--ligne); }
-.c-qr figcaption { font-size: .9rem; color: var(--doux); }
-@media (max-width: 700px) { .c-qr { display: none; } }
