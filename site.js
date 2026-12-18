@@ -105,6 +105,91 @@
   } catch (e) { client = null; }
 
 
+  // ---------- Aide a la saisie de l'adresse + zone d'intervention ----------
+  var champAdr = $('adresse'), listeAdr = $('adresse-suggestions'), infoAdr = $('adresse-info');
+  var adrChoisie = null, minuterie = null, idxActif = -1, resultats = [], reqNo = 0;
+  var RAYON = Number(C.rayon_km) || 30;
+  function distanceKm(lat, lon) {
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (lat - C.centre_lat) * rad, dLon = (lon - C.centre_lon) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(C.centre_lat * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  async function chercherAdresse(q, limite) {
+    var p = 'q=' + encodeURIComponent(q) + '&limit=' + limite + '&autocomplete=1&lat=' + C.centre_lat + '&lon=' + C.centre_lon;
+    var urls = ['https://data.geopf.fr/geocodage/search?' + p, 'https://api-adresse.data.gouv.fr/search/?' + p];
+    for (var i = 0; i < urls.length; i++) {
+      try {
+        var r = await fetch(urls[i]);
+        if (!r.ok) continue;
+        var j = await r.json();
+        return (j.features || []).map(function (f) {
+          var c = f.geometry.coordinates;
+          return { label: f.properties.label, ville: f.properties.city || '', lat: c[1], lon: c[0], km: distanceKm(c[1], c[0]), score: f.properties.score || 0 };
+        });
+      } catch (e) {}
+    }
+    return null; // service indisponible
+  }
+  function fermerListe() { listeAdr.hidden = true; listeAdr.textContent = ''; idxActif = -1; champAdr.setAttribute('aria-expanded', 'false'); }
+  function horsZoneTexte(a) {
+    return 'Désolé, ' + (a.ville || 'cette adresse') + ' est à ' + Math.round(a.km) + ' km de Gandelu : c\'est en dehors de notre zone d\'intervention (' + RAYON + ' km). Nous ne pourrons pas nous déplacer, nous vous conseillons de chercher un paysagiste proche de chez vous.';
+  }
+  function verifierZone(a) {
+    adrChoisie = a;
+    infoAdr.hidden = false;
+    if (a.km > RAYON) {
+      infoAdr.className = 'adresse-info hors';
+      infoAdr.textContent = horsZoneTexte(a);
+      btn.disabled = true;
+    } else {
+      infoAdr.className = 'adresse-info dans';
+      infoAdr.textContent = '✓ Dans notre zone d\'intervention (' + Math.max(1, Math.round(a.km)) + ' km de Gandelu)';
+      btn.disabled = false;
+    }
+  }
+  function choisir(a) { champAdr.value = a.label; fermerListe(); verifierZone(a); }
+  function surligner(i) {
+    idxActif = i;
+    [].forEach.call(listeAdr.children, function (li, k) { li.classList.toggle('actif', k === i); li.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  function montrerListe(res) {
+    resultats = res; listeAdr.textContent = ''; idxActif = -1;
+    if (!res.length) { fermerListe(); return; }
+    res.forEach(function (a, i) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = 'sugg-' + i;
+      var t = document.createElement('span'); t.textContent = a.label; li.appendChild(t);
+      if (a.km > RAYON) { var h = document.createElement('em'); h.textContent = 'hors zone'; li.appendChild(h); li.classList.add('hors'); }
+      li.addEventListener('mousedown', function (ev) { ev.preventDefault(); choisir(a); });
+      listeAdr.appendChild(li);
+    });
+    listeAdr.hidden = false; champAdr.setAttribute('aria-expanded', 'true');
+  }
+  if (champAdr && listeAdr) {
+    champAdr.addEventListener('input', function () {
+      adrChoisie = null; infoAdr.hidden = true; btn.disabled = false;
+      clearTimeout(minuterie);
+      var q = champAdr.value.trim();
+      if (q.length < 3) { fermerListe(); return; }
+      minuterie = setTimeout(async function () {
+        var n = ++reqNo;
+        var res = await chercherAdresse(q, 6);
+        if (n !== reqNo || res === null) return;
+        montrerListe(res);
+      }, 220);
+    });
+    champAdr.addEventListener('keydown', function (ev) {
+      if (listeAdr.hidden) return;
+      var n = listeAdr.children.length;
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); surligner((idxActif + 1) % n); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); surligner((idxActif - 1 + n) % n); }
+      else if (ev.key === 'Enter' && idxActif >= 0) { ev.preventDefault(); choisir(resultats[idxActif]); }
+      else if (ev.key === 'Escape') fermerListe();
+    });
+    champAdr.addEventListener('blur', function () { setTimeout(fermerListe, 150); });
+  }
+
   // Alerte e-mail au paysagiste via Web3Forms (la demande est deja enregistree : si l'alerte echoue, rien n'est perdu)
   function alerter(d) {
     var cle = C.cle_alerte || '';
@@ -117,7 +202,7 @@
       Nom: d.nom,
       'Téléphone': d.telephone,
       'E-mail': d.email || '—',
-      Adresse: d.adresse,
+      Adresse: d.adresse + (d.km != null ? '  (' + d.km + ' km de Gandelu)' : ''),
       Travaux: d.service,
       'Date souhaitée': d.date_souhaitee || 'Pas de préférence',
       'Créneau': d.creneau,
@@ -145,6 +230,21 @@
     if (!client) { afficher('erreur', 'Le formulaire n\'est pas encore activé. Appelez le ' + (C.telephone || '') + '.'); return; }
 
     btn.disabled = true; btn.textContent = 'Envoi…';
+    // Verifie la zone : si l'adresse n'a pas ete choisie dans la liste, on la cherche
+    if (!adrChoisie || adrChoisie.label !== val('adresse')) {
+      var trouve = await chercherAdresse(val('adresse'), 1);
+      if (trouve && trouve.length && trouve[0].score > 0.35) verifierZone(trouve[0]);
+      else if (trouve) {
+        btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+        afficher('erreur', 'Nous ne trouvons pas cette adresse. Tapez votre commune et choisissez-la dans la liste proposée.');
+        champAdr.focus(); return;
+      }
+    }
+    if (adrChoisie && adrChoisie.km > RAYON) {
+      btn.textContent = 'Envoyer ma demande';
+      afficher('erreur', horsZoneTexte(adrChoisie));
+      return;
+    }
     var donnees = {
       nom: val('nom'), telephone: val('telephone'), email: val('email') || null, adresse: val('adresse'),
       service: val('service'), date_souhaitee: val('date_souhaitee') || null, creneau: val('creneau'), message: val('message') || null
@@ -152,13 +252,14 @@
     try {
       var res = await client.from('demandes').insert(donnees);
       if (res.error) throw res.error;
-      alerter(donnees);
+      alerter(Object.assign({ km: adrChoisie ? Math.round(adrChoisie.km) : null }, donnees));
+      if (window.bmStat) window.bmStat('demande');
       afficher('ok', '🌱 Demande envoyée ! On vous rappelle rapidement pour fixer la date.');
-      form.reset();
+      form.reset(); adrChoisie = null; infoAdr.hidden = true;
     } catch (e) {
       afficher('erreur', 'La demande n\'a pas pu partir. Réessayez, ou appelez le ' + (C.telephone || '') + '.');
     } finally {
-      btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+      btn.disabled = !!(adrChoisie && adrChoisie.km > RAYON); btn.textContent = 'Envoyer ma demande';
     }
   });
 })();

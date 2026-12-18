@@ -241,3 +241,14 @@ a.carte-c:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,4
   .barre-mobile .btn { padding: .85em 1em; }
 }
 
+
+.champ-adresse { position: relative; }
+.suggestions { position: absolute; z-index: 30; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 6px; list-style: none; background: #fff; border: 1.5px solid var(--ligne); border-radius: 12px; box-shadow: 0 16px 34px rgba(15,46,29,.16); max-height: 300px; overflow-y: auto; }
+.suggestions li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: .95rem; }
+.suggestions li:hover, .suggestions li.actif { background: var(--vert-clair); }
+.suggestions li.hors span { color: var(--doux); }
+.suggestions li em { font-style: normal; font-size: .78rem; font-weight: 700; color: var(--orange-fonce); background: var(--orange-pale); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.adresse-info { margin: 8px 0 0; font-size: .92rem; font-weight: 600; line-height: 1.45; }
+.adresse-info.dans { color: var(--vert); }
+.adresse-info.hors { color: #b3261e; background: #fbe6e1; padding: 12px 14px; border-radius: 10px; }
+.l2 .champ-adresse { min-width: 0; }

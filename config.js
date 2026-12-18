@@ -25,6 +25,10 @@ window.SITE_CONFIG = {
   telephone: "07 75 71 74 78",          // affiche sur le site
   email: "bmpaysagiste@gmail.com",
   zone: "Gandelu et ses environs (Aisne)",
+  // Zone d'intervention : centre (Gandelu) et rayon en km. Au-dela, le formulaire est bloque.
+  centre_lat: 49.09292,
+  centre_lon: 3.183737,
+  rayon_km: 30,
   siren: "907 677 959",                 // obligatoire dans les mentions legales
   adresse: "Gandelu (02810)",
   hebergeur: "GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",

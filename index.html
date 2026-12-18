@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261218b">
+  <link rel="stylesheet" href="site.css?v=20261218c">
 </head>
 <body>
 
@@ -196,7 +196,7 @@
       </div>
       <div class="l2">
         <div class="champ"><label for="email">E-mail <span class="opt">(facultatif)</span></label><input id="email" type="email" maxlength="200" autocomplete="email"></div>
-        <div class="champ"><label for="adresse">Commune ou adresse du jardin</label><input id="adresse" required maxlength="300" autocomplete="street-address"></div>
+        <div class="champ champ-adresse"><label for="adresse">Adresse ou commune du jardin</label><input id="adresse" required maxlength="300" autocomplete="off" placeholder="Commencez à taper, ex. Gandelu" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="adresse-suggestions"><ul id="adresse-suggestions" class="suggestions" role="listbox" hidden></ul><p id="adresse-info" class="adresse-info" role="status" hidden></p></div>
       </div>
       <div class="champ" id="champ-service"><label for="service">Ce que vous souhaitez faire</label><select id="service" required></select></div>
       <div class="l2">
@@ -237,6 +237,7 @@
         <p><b>Éditeur :</b> <span data-cfg="entreprise"></span> – <span data-cfg="dirigeant"></span>, entrepreneur individuel – SIREN <span data-cfg="siren"></span> – <span data-cfg="adresse"></span>.</p>
         <p><b>Hébergement :</b> <span data-cfg="hebergeur"></span>. Données des demandes stockées via Supabase (région Europe).</p>
         <p><b>Données personnelles :</b> les informations envoyées par le formulaire servent uniquement à traiter votre demande. Une copie de votre demande est transmise par e-mail à l'entreprise via le service Web3Forms. Elles sont conservées au maximum 3 ans après le dernier contact. Vous pouvez demander leur consultation ou leur suppression en écrivant à <span data-cfg="email"></span>.</p>
+        <p><b>Recherche d'adresse et statistiques :</b> l'aide à la saisie de l'adresse utilise le service public de géocodage de l'IGN (Géoplateforme). Le site compte les visites de façon anonyme (aucun cookie, aucune adresse IP ni donnée personnelle enregistrée), uniquement pour connaître sa fréquentation.</p>
       </details>
       <p>© <span id="annee"></span> <span data-cfg="entreprise"></span></p>
     </div>
@@ -248,8 +249,9 @@
   <a class="btn btn-soleil" href="#rdv">Demander un devis</a>
 </div>
 
-<script src="config.js?v=20261218b"></script>
+<script src="config.js?v=20261218c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="site.js?v=20261218b"></script>
+<script src="site.js?v=20261218c"></script>
+<script src="stats.js?v=20261218c"></script>
 </body>
 </html>
