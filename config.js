@@ -8,9 +8,16 @@ window.SITE_CONFIG = {
   SUPABASE_URL: "https://mjmmmioiszwtowfnkhod.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_7R08NrukWxX9PHV9ofgWPQ_ebCCPbm-",
 
-  // --- Alerte par e-mail a chaque nouvelle demande (service gratuit FormSubmit) ---
-  // Laisse vide ("") pour desactiver.
-  email_alerte: "bmpaysagiste@gmail.com",
+  // --- Alerte par e-mail a chaque nouvelle demande (service gratuit Web3Forms) ---
+  // Cle a obtenir sur web3forms.com (elle arrive par e-mail). Laisse vide ("") pour desactiver.
+  cle_alerte: "d7eeb17a-64b4-4ee0-8ad2-28f52c11d27a",
+
+  // --- Page contact : tes liens (laisse "" tant que tu ne les as pas) ---
+  lien_facebook: "https://www.facebook.com/BMpaysage",
+  lien_avis_google: "https://share.google/QhVwUtAhGWGb3Zldq",
+  lien_laisser_avis: "https://www.google.com/search?q=B.M+paysages&si=AE1YtOpq69kQPYJq7TIn_jext5SiMwQcb6Hqfr7QepP6tJJpj3yX8eOZs5Tpf0REwu9jxH2L7p6ibhBah9nm7HbuERNhlzQnXxRebMVyM1j_AsE_hm3MvfM%3D",
+  note_google: "",            // ta vraie note, ex. "4,9"
+  nombre_avis: "",            // ton vrai nombre d'avis, ex. "27"
 
   // --- Ton entreprise ---
   entreprise: "BM Paysages",
@@ -22,13 +29,38 @@ window.SITE_CONFIG = {
   adresse: "Gandelu (02810)",
   hebergeur: "GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",
 
-  // --- Tes services (ajoute, enleve ou modifie les lignes ; "icone" = un emoji) ---
-  services: [
-    { icone: "🌱", titre: "Entretien de jardin", texte: "Tonte, taille de haies, désherbage, ramassage des feuilles. Ponctuel ou à l'année." },
-    { icone: "🌷", titre: "Création & aménagement", texte: "Plantations, massifs, engazonnement, aménagement complet de votre extérieur." },
-    { icone: "✂️", titre: "Taille & élagage", texte: "Taille d'arbres et d'arbustes, élagage, mise en forme." },
-    { icone: "🌾", titre: "Débroussaillage", texte: "Remise en état de terrains, débroussaillage, évacuation des déchets verts." },
-    { icone: "🪵", titre: "Clôtures & bordures", texte: "Pose de clôtures, bordures et petits aménagements." },
-    { icone: "📅", titre: "Contrat d'entretien annuel", texte: "Un jardin toujours propre, sans y penser : passages réguliers toute l'année." }
+  // --- Tes services, en 3 parties (ajoute, enleve ou modifie les lignes ; "icone" = un emoji) ---
+  categories: [
+    {
+      titre: "Création & aménagement", couleur: "vert",
+      intro: "On imagine et on crée votre extérieur, du massif à la clôture.",
+      services: [
+        { icone: "🌷", titre: "Création de massifs", texte: "Massifs fleuris, bordures, paillage : des espaces plantés qui durent." },
+        { icone: "🪵", titre: "Clôtures", texte: "Grillage rigide, lames composites, panneaux occultants, portillons." },
+        { icone: "💧", titre: "Arrosage automatique", texte: "Un arrosage enterré et programmé, pour un jardin vert sans corvée." },
+        { icone: "🧱", titre: "Maçonnerie paysagère", texte: "Murets, bordures, dallages et marches qui structurent le jardin." },
+        { icone: "🌳", titre: "Plantation d'arbres et arbustes", texte: "Haies, arbres fruitiers ou d'ornement, arbustes : choisis et plantés pour durer." }
+      ]
+    },
+    {
+      titre: "Entretien", couleur: "jaune", impot: true,
+      intro: "Un jardin propre toute l'année, sans y penser.",
+      services: [
+        { icone: "🌱", titre: "Tonte", texte: "Tonte régulière ou ponctuelle, bordures et ramassage compris." },
+        { icone: "✂️", titre: "Taille", texte: "Haies, arbustes et petits arbres taillés proprement." },
+        { icone: "🌿", titre: "Désherbage", texte: "Massifs, allées et cours remis au propre." },
+        { icone: "📅", titre: "Contrat d'entretien", texte: "Des passages réguliers toute l'année, à un tarif fixé à l'avance." }
+      ]
+    },
+    {
+      titre: "Terrassement & gros travaux", couleur: "orange",
+      intro: "Les chantiers qui demandent des bras et des machines.",
+      services: [
+        { icone: "🚜", titre: "Terrassement", texte: "Nivellement, préparation de terrain, évacuation de terre." },
+        { icone: "🐟", titre: "Création de bassin", texte: "Bassin d'agrément creusé, bâché et aménagé." },
+        { icone: "🪓", titre: "Dessouchage", texte: "Souches retirées pour libérer la place et replanter." },
+        { icone: "🛤️", titre: "Création d'allées", texte: "Allées en gravier, pavés ou dalles, bien stables et bien drainées." }
+      ]
+    }
   ]
 };

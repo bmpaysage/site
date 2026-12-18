@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – BM Paysages, paysagiste à Gandelu (Aisne)</title>
+  <meta name="description" content="BM Paysages, paysagiste à Gandelu et ses environs (Aisne) : entretien de jardin, taille, débroussaillage, création, clôtures. Demandez votre rendez-vous en ligne, devis gratuit.">
+  <link rel="canonical" href="https://bmpaysage.fr/contact.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BM Paysages">
+  <meta property="og:title" content="BM Paysages – Paysagiste à Gandelu (Aisne)">
+  <meta property="og:description" content="Entretien de jardin, taille, débroussaillage, création, clôtures. Demandez votre rendez-vous en ligne.">
+  <meta property="og:url" content="https://bmpaysage.fr/contact.html">
+  <meta property="og:image" content="https://bmpaysage.fr/partage.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="cont">
+    <a class="marque" href="index.html"><img src="logo.png" alt=""><span data-cfg="entreprise">BM Paysages</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#realisations">Réalisations</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn-soleil" href="index.html#rdv">Demander un devis</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="contact-hero">
+  <div class="cont">
+    <h1>Parlons de votre jardin</h1>
+    <p>Un devis, une question, un conseil : choisissez ce qui vous arrange. On répond vite.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="cont contact-grille">
+
+    <div class="carte-c carte-devis">
+      <h2>Demander un devis gratuit</h2>
+      <p>Qu'est-ce que vous aimeriez faire ? Cliquez sur ce qui vous intéresse, on prépare votre demande.</p>
+      <div class="puces" id="puces-services"></div>
+      <a class="btn btn-soleil" href="index.html#rdv">Faire ma demande de devis</a>
+    </div>
+
+    <a class="carte-c carte-tel" id="c-tel" href="#">
+      <span class="c-ico" aria-hidden="true">📞</span>
+      <h2>Appeler</h2>
+      <p class="c-gros" id="c-tel-num"></p>
+      <p>Du lundi au samedi</p>
+    </a>
+
+    <a class="carte-c carte-mail" id="c-mail" href="#">
+      <span class="c-ico" aria-hidden="true">✉️</span>
+      <h2>Écrire un e-mail</h2>
+      <p class="c-gros c-mail" id="c-mail-txt"></p>
+      <p>On vous répond rapidement</p>
+    </a>
+
+    <div class="carte-c carte-avis" id="c-avis">
+      <span class="c-ico" aria-hidden="true">⭐</span>
+      <h2>Nos avis Google</h2>
+      <p class="c-note" id="c-note" hidden></p>
+      <p>Lisez ce que nos clients pensent de notre travail, et laissez le vôtre après votre chantier.</p>
+      <div class="c-boutons">
+        <a class="btn btn-contour" id="c-voir-avis" href="#" target="_blank" rel="noopener">Voir nos avis</a>
+        <a class="btn btn-soleil" id="c-laisser-avis" href="#" target="_blank" rel="noopener">Laisser un avis</a>
+      </div>
+      <figure class="c-qr">
+        <img src="avis-qr.png" alt="QR code pour laisser un avis Google" width="120" height="120" loading="lazy">
+        <figcaption>Scannez avec votre téléphone pour laisser un avis</figcaption>
+      </figure>
+    </div>
+
+    <a class="carte-c carte-fb" id="c-fb" href="#" target="_blank" rel="noopener">
+      <span class="c-ico" aria-hidden="true">👍</span>
+      <h2>Suivez-nous sur Facebook</h2>
+      <p>Nos derniers chantiers en photos, avant et après.</p>
+      <span class="c-lien">Voir notre page Facebook</span>
+    </a>
+
+    <div class="carte-c carte-zone">
+      <span class="c-ico" aria-hidden="true">📍</span>
+      <h2>Zone d'intervention</h2>
+      <p class="c-gros" data-cfg="zone"></p>
+      <p>Interventions du lundi au samedi, sur rendez-vous.</p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="pied" id="contact">
+  <div class="cont">
+    <div class="cols">
+      <div>
+        <img class="logo-pied" src="logo.png" alt="Logo BM Paysages">
+        <p><span data-cfg="entreprise"></span>, paysagiste à <span data-cfg="zone"></span>.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a id="pied-tel" href="#"></a><br><a id="pied-email" href="#"></a><br><a href="contact.html">Tous nos contacts</a></p>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <p>Du lundi au samedi, sur rendez-vous.</p>
+      </div>
+    </div>
+    <div class="bas">
+      <details class="mentions">
+        <summary>Mentions légales et données personnelles</summary>
+        <p><b>Éditeur :</b> <span data-cfg="entreprise"></span> – <span data-cfg="dirigeant"></span>, entrepreneur individuel – SIREN <span data-cfg="siren"></span> – <span data-cfg="adresse"></span>.</p>
+        <p><b>Hébergement :</b> <span data-cfg="hebergeur"></span>. Données des demandes stockées via Supabase (région Europe).</p>
+        <p><b>Données personnelles :</b> les informations envoyées par le formulaire servent uniquement à traiter votre demande. Une copie de votre demande est transmise par e-mail à l'entreprise via le service Web3Forms. Elles sont conservées au maximum 3 ans après le dernier contact. Vous pouvez demander leur consultation ou leur suppression en écrivant à <span data-cfg="email"></span>.</p>
+      </details>
+      <p>© <span id="annee"></span> <span data-cfg="entreprise"></span></p>
+    </div>
+  </div>
+</footer>
+
+
+<script src="config.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>

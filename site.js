@@ -15,29 +15,46 @@
     return 'tel:' + n;
   }
   ['hero-tel', 'rdv-tel', 'pied-tel', 'mob-tel'].forEach(function (id) { var a = $(id); if (a) a.href = telLien(C.telephone); });
-  $('hero-tel').textContent = 'Appeler le ' + (C.telephone || '');
+  $('hero-tel').textContent = C.telephone || 'Appeler';
   $('rdv-tel').textContent = C.telephone || '';
   $('pied-tel').textContent = C.telephone || '';
   $('pied-email').href = 'mailto:' + (C.email || '');
   $('pied-email').textContent = C.email || '';
 
-  // ---------- Services : tuiles qui remplissent le formulaire ----------
+  // ---------- Services : 3 parties, chaque ligne remplit le formulaire ----------
   var liste = $('services-liste');
   var select = $('service');
-  (C.services || []).forEach(function (s) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'service';
-    var ico = document.createElement('span'); ico.className = 'ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = s.icone || '🌿';
-    var h = document.createElement('h3'); h.textContent = s.titre;
-    var p = document.createElement('p'); p.textContent = s.texte;
-    var cta = document.createElement('span'); cta.className = 'cta'; cta.textContent = 'Je veux ça';
-    b.append(ico, h, p, cta);
-    b.addEventListener('click', function () { choisirService(s.titre); });
-    liste.appendChild(b);
-    var o = document.createElement('option'); o.textContent = s.titre; select.appendChild(o);
+  var cats = C.categories || [{ titre: 'Nos services', couleur: 'vert', services: C.services || [] }];
+  cats.forEach(function (cat) {
+    var bloc = document.createElement('div');
+    bloc.className = 'categorie cat-' + (cat.couleur || 'vert');
+    var tete = document.createElement('div'); tete.className = 'cat-tete';
+    var h = document.createElement('h3'); h.textContent = cat.titre; tete.appendChild(h);
+    if (cat.intro) { var pi = document.createElement('p'); pi.textContent = cat.intro; tete.appendChild(pi); }
+    if (cat.impot) { var bi = document.createElement('a'); bi.className = 'cat-impot'; bi.href = '#credit-impot'; bi.textContent = '50 % de crédit d\'impôt'; tete.appendChild(bi); }
+    bloc.appendChild(tete);
+    var ul = document.createElement('ul'); ul.className = 'cat-liste';
+    var groupe = document.createElement('optgroup'); groupe.label = cat.titre;
+    (cat.services || []).forEach(function (s) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'service';
+      var t = document.createElement('h4'); t.textContent = s.titre;
+      var p = document.createElement('p'); p.textContent = s.texte;
+      var cta = document.createElement('span'); cta.className = 'cta'; cta.textContent = 'Demander un devis';
+      b.append(t, p, cta);
+      b.addEventListener('click', function () { choisirService(s.titre); });
+      li.appendChild(b); ul.appendChild(li);
+      var o = document.createElement('option'); o.textContent = s.titre; groupe.appendChild(o);
+    });
+    bloc.appendChild(ul);
+    liste.appendChild(bloc);
+    select.appendChild(groupe);
   });
   var autre = document.createElement('option'); autre.textContent = 'Autre / je ne sais pas encore'; select.appendChild(autre);
+  try {
+    var demande = new URLSearchParams(location.search).get('service');
+    if (demande) { select.value = demande; }
+  } catch (e) {}
 
   function choisirService(titre) {
     select.value = titre;
@@ -50,6 +67,9 @@
   // ---------- Comparateurs avant / apres ----------
   document.querySelectorAll('[data-compare]').forEach(function (box) {
     var r = box.querySelector('input[type=range]');
+    var ph = box.querySelector('img');
+    var ratio = function () { if (ph.naturalWidth) box.style.setProperty('--ratio', ph.naturalWidth / ph.naturalHeight); };
+    if (ph.complete) ratio(); else ph.addEventListener('load', ratio);
     var maj = function () { box.style.setProperty('--pos', r.value + '%'); };
     r.addEventListener('input', function () { box.classList.remove('indice'); maj(); });
     maj();
@@ -85,13 +105,15 @@
   } catch (e) { client = null; }
 
 
-  // Alerte e-mail au paysagiste (la demande est deja enregistree : si l'alerte echoue, rien n'est perdu)
+  // Alerte e-mail au paysagiste via Web3Forms (la demande est deja enregistree : si l'alerte echoue, rien n'est perdu)
   function alerter(d) {
-    if (!C.email_alerte) return;
+    var cle = C.cle_alerte || '';
+    if (!/^[0-9a-f-]{36}$/i.test(cle)) return;
     var corps = {
-      _subject: 'Nouvelle demande de RDV – ' + d.nom + ' (' + d.service + ')',
-      _template: 'table',
-      _captcha: 'false',
+      access_key: cle,
+      subject: 'Nouvelle demande de RDV – ' + d.nom + ' (' + d.service + ')',
+      from_name: 'Site ' + (C.entreprise || ''),
+      'Reçue le': new Date().toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' }),
       Nom: d.nom,
       'Téléphone': d.telephone,
       'E-mail': d.email || '—',
@@ -103,7 +125,7 @@
       'Gérer la demande': location.href.replace(/[^\/]*$/, '') + 'admin.html'
     };
     try {
-      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(C.email_alerte), {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(corps)

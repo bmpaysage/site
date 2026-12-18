@@ -31,62 +31,63 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header class="entete">
   <div class="cont">
-    <a class="marque" href="#"><img src="logo.png" alt=""><span data-cfg="entreprise">BM Paysages</span></a>
+    <a class="marque" href="index.html"><img src="logo.png" alt=""><span data-cfg="entreprise">BM Paysages</span></a>
     <nav class="menu" aria-label="Menu principal">
       <a href="#services">Services</a>
       <a href="#realisations">Réalisations</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-soleil" href="#rdv">Prendre rendez-vous</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-soleil" href="#rdv">Demander un devis</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="soleil-deco" aria-hidden="true"></div>
   <div class="cont">
-    <div>
-      <h1>Votre jardin, en mieux.</h1>
-      <p class="intro">Tonte, taille, débroussaillage, plantations, clôtures : on remet votre extérieur en forme pour que vous n'ayez plus qu'à en profiter.</p>
-      <div class="actions">
-        <a class="btn btn-soleil" href="#rdv">Prendre rendez-vous</a>
-        <a class="btn btn-contour" id="hero-tel" href="#">Appeler</a>
+    <div class="intro-bloc">
+      <h1>Des jardins soignés, pensés pour durer.</h1>
+      <div>
+        <p class="intro">Création, entretien et gros travaux autour de Gandelu. Un seul interlocuteur, un travail propre, un jardin dont vous profitez.</p>
+        <div class="actions">
+          <a class="btn btn-soleil" href="#rdv">Demander un devis gratuit</a>
+          <a class="btn btn-contour" id="hero-tel" href="#">Appeler</a>
+        </div>
       </div>
-      <ul class="atouts-mini">
-        <li>Devis gratuit</li>
-        <li>💶 50 % de crédit d'impôt sur l'entretien</li>
-        <li>Déchets verts évacués</li>
-        <li>📍 <span data-cfg="zone">Gandelu et ses environs</span></li>
-      </ul>
     </div>
-    <div>
-      <div class="compare" data-compare>
-        <img src="massif-apres.jpg" alt="Après : massif taillé et dégagé">
-        <img class="avant" src="massif-avant.jpg" alt="Avant : massif débordant et herbes sèches">
-        <span class="tag tag-avant">Avant</span><span class="tag tag-apres">Après</span>
-        <div class="ligne"></div><div class="poignee" aria-hidden="true">⇆</div>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer le massif avant et après : glissez pour voir la différence">
-      </div>
-      <p class="legende">Glissez pour voir la différence</p>
-    </div>
+      <figure class="paire">
+        <div class="compare" data-compare>
+          <img src="massif-apres.jpg" alt="Après : massif taillé et dégagé">
+          <img class="avant" src="massif-avant.jpg" alt="Avant : massif débordant et herbes sèches">
+          <span class="tag tag-avant">Avant</span><span class="tag tag-apres">Après</span>
+          <div class="ligne"></div><div class="poignee" aria-hidden="true">⇆</div>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer le massif avant et après : glissez pour voir la différence">
+        </div>
+        <figcaption class="legende">Glissez pour voir la différence</figcaption>
+      </figure>
+    <ul class="faits">
+      <li>Devis gratuit</li>
+      <li>50 % de crédit d'impôt sur l'entretien</li>
+      <li>Déchets verts évacués</li>
+      <li data-cfg="zone">Gandelu et ses environs</li>
+    </ul>
   </div>
-  <svg class="herbe-bas" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,34 L9,26 L19,34 L30,29 L43,31 L53,27 L65,33 L75,29 L88,35 L96,29 L105,31 L114,17 L125,31 L133,28 L142,35 L151,29 L162,37 L172,27 L185,32 L196,10 L209,35 L215,12 L223,35 L232,29 L243,32 L249,13 L257,37 L264,21 L273,34 L280,13 L289,31 L299,21 L312,35 L323,25 L336,31 L346,12 L359,36 L367,19 L376,31 L386,8 L398,31 L408,29 L421,35 L429,15 L438,36 L448,17 L460,37 L469,16 L479,35 L488,19 L500,33 L508,5 L517,32 L528,6 L542,32 L549,12 L557,33 L567,15 L579,33 L590,16 L604,33 L614,28 L627,31 L637,17 L649,32 L661,20 L675,32 L684,17 L696,31 L707,28 L720,37 L730,12 L742,37 L751,20 L761,36 L770,11 L780,34 L790,5 L803,34 L810,4 L818,31 L826,15 L836,36 L847,28 L860,31 L871,8 L885,33 L896,12 L909,36 L918,21 L930,36 L939,9 L950,33 L956,16 L964,33 L971,11 L980,31 L989,29 L1001,32 L1013,21 L1027,32 L1038,23 L1052,34 L1061,15 L1072,31 L1079,16 L1088,34 L1098,22 L1110,32 L1119,13 L1130,33 L1141,17 L1155,33 L1166,18 L1179,32 L1186,28 L1195,32 L1202,23 L1211,36 L1200,60 Z" fill="#eef8e6"/></svg>
 </section>
 
-<section class="sec sec-menthe" id="services">
+<section class="sec sec-douce" id="services">
   <div class="cont">
     <div class="tete">
+      <span class="surtitre">Nos services</span>
       <h2>Ce qu'on fait pour vous</h2>
-      <p>Choisissez un service : on l'ajoute directement à votre demande de rendez-vous.</p>
+      <p>Choisissez un service : il s'ajoute directement à votre demande de devis.</p>
     </div>
-    <div class="services" id="services-liste"></div>
+    <div class="services-cats" id="services-liste"></div>
   </div>
 </section>
 
@@ -104,11 +105,12 @@
 <section class="sec" id="realisations">
   <div class="cont">
     <div class="tete">
+      <span class="surtitre">Réalisations</span>
       <h2>Avant, après</h2>
       <p>Des chantiers récents du coin. Faites glisser chaque photo.</p>
     </div>
-    <div class="realisations">
-      <div>
+    <div class="paires">
+      <figure class="paire">
         <div class="compare" data-compare>
           <img src="rocaille-apres.jpg" alt="Après : rocaille désherbée, terre propre">
           <img class="avant" src="rocaille-avant.jpg" alt="Avant : rocaille envahie par l'herbe">
@@ -116,31 +118,58 @@
           <div class="ligne"></div><div class="poignee" aria-hidden="true">⇆</div>
           <input type="range" min="0" max="100" value="50" aria-label="Comparer la rocaille avant et après">
         </div>
-        <p class="legende">Rocaille désherbée et nettoyée</p>
-      </div>
-      <div>
-        <div class="compare" data-compare>
-          <img src="maison-apres.jpg" alt="Après : terrain tondu et dégagé devant la maison">
-          <img class="avant" src="maison-avant.jpg" alt="Avant : terrain envahi par les hautes herbes">
-          <span class="tag tag-avant">Avant</span><span class="tag tag-apres">Après</span>
-          <div class="ligne"></div><div class="poignee" aria-hidden="true">⇆</div>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparer le terrain avant et après">
-        </div>
-        <p class="legende">Terrain laissé à l'abandon, remis au propre</p>
+        <figcaption class="legende">Rocaille désherbée et nettoyée</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="etape-titre">Une pelouse refaite, étape par étape</h3>
+    <ol class="etapes-photos">
+      <li><img src="gazon-1-avant.jpg" alt="Avant : pelouse clairsemée et jaunie" loading="lazy"><span>Avant</span></li>
+      <li><img src="gazon-2-pendant.jpg" alt="Pendant : terre retournée et travaillée" loading="lazy"><span>Pendant : terre travaillée</span></li>
+      <li><img src="gazon-3-apres.jpg" alt="Après : terrain nivelé, prêt pour le gazon" loading="lazy"><span>Après : terrain nivelé, prêt pour le gazon</span></li>
+    </ol>
+
+    <div class="talus">
+      <figure><img src="talus-avant.jpg" alt="Avant : talus envahi par les fougères" loading="lazy"><figcaption>Avant</figcaption></figure>
+      <figure><img src="talus-apres.jpg" alt="Après : talus dégagé et propre" loading="lazy"><figcaption>Après</figcaption></figure>
+      <div class="talus-texte">
+        <h3 class="etape-titre" style="margin-top:0">Talus débroussaillé</h3>
+        <p>Un talus disparu sous les fougères et la végétation, entièrement dégagé et remis au propre.</p>
       </div>
     </div>
+
+    <h3 class="etape-titre">D'autres réalisations</h3>
     <div class="galerie">
-      <img src="pelouse-1.jpg" alt="Pelouse et massifs entretenus" loading="lazy">
-      <img src="cloture-bois.jpg" alt="Clôture en lames composites posée" loading="lazy">
-      <img src="cloture-grise.jpg" alt="Clôture rigide occultée et pelouse" loading="lazy">
-      <img src="pelouse-2.jpg" alt="Gazon le long d'une allée" loading="lazy">
+      <img src="dallage.jpg" alt="Terrasse en dallage opus incertum" loading="lazy">
+      <img src="taille-nuage.jpg" alt="Taille d'un arbre en nuage" loading="lazy">
+      <img src="cloture-composite.jpg" alt="Pose d'une clôture en lames composites" loading="lazy">
+      <img src="bordure-massif.jpg" alt="Création d'un massif avec bordure" loading="lazy">
+      <img src="cloture-rigide.jpg" alt="Clôture rigide occultée et pelouse entretenue" loading="lazy">
+      <img src="pelouse-massifs.jpg" alt="Pelouse et massifs entretenus" loading="lazy">
+      <img src="haie-taillee.jpg" alt="Haie taillée au carré" loading="lazy">
+      <img src="jardin-ifs.jpg" alt="Jardin entretenu avec ifs taillés" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="sec sec-menthe">
+<section class="sec materiel" id="materiel">
+  <div class="cont materiel-grille">
+    <img src="materiel.jpg" alt="Tondeuse et débroussailleuse prêtes sur une pelouse" loading="lazy">
+    <div>
+      <h2>Du matériel pro, bien entretenu</h2>
+      <p>Tondeuses, débroussailleuses, taille-haies, souffleurs : on arrive équipé pour faire le travail proprement et vite.</p>
+      <ul>
+        <li>Matériel professionnel entretenu régulièrement</li>
+        <li>Lames affûtées pour une coupe nette</li>
+        <li>Déchets verts emportés à la fin du chantier</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-douce">
   <div class="cont">
-    <div class="tete"><h2>Comment ça se passe</h2></div>
+    <div class="tete"><span class="surtitre">Simple et clair</span><h2>Comment ça se passe</h2></div>
     <ol class="etapes">
       <li><h3>Vous faites votre demande</h3><p>En ligne en deux minutes, ou par téléphone.</p></li>
       <li><h3>On vient voir votre jardin</h3><p>On regarde ensemble ce qu'il faut faire et on vous remet un devis gratuit.</p></li>
@@ -149,12 +178,13 @@
   </div>
 </section>
 
-<section class="sec sec-ciel" id="rdv">
+<section class="sec" id="rdv">
   <div class="cont rdv-grille">
     <div class="rdv-aside">
-      <h2>Prendre rendez-vous</h2>
-      <p>Dites-nous ce dont votre jardin a besoin. On vous rappelle rapidement pour fixer une date.</p>
-      <p>Vous préférez parler ?</p>
+      <span class="surtitre">Devis gratuit</span>
+      <h2>Parlez-nous de votre jardin</h2>
+      <p>Dites-nous ce que vous souhaitez faire. On vous rappelle rapidement pour fixer une visite.</p>
+      <p>Vous préférez appeler ?</p>
       <a class="tel" id="rdv-tel" href="#"></a>
     </div>
     <form class="form" id="form-rdv" novalidate>
@@ -166,7 +196,7 @@
         <div class="champ"><label for="email">E-mail <span class="opt">(facultatif)</span></label><input id="email" type="email" maxlength="200" autocomplete="email"></div>
         <div class="champ"><label for="adresse">Commune ou adresse du jardin</label><input id="adresse" required maxlength="300" autocomplete="street-address"></div>
       </div>
-      <div class="champ" id="champ-service"><label for="service">Ce dont vous avez besoin</label><select id="service" required></select></div>
+      <div class="champ" id="champ-service"><label for="service">Ce que vous souhaitez faire</label><select id="service" required></select></div>
       <div class="l2">
         <div class="champ"><label for="date_souhaitee">Date souhaitée <span class="opt">(facultatif)</span></label><input id="date_souhaitee" type="date"></div>
         <div class="champ"><label for="creneau">Créneau préféré</label>
@@ -176,7 +206,7 @@
       <div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" tabindex="-1" autocomplete="off"></div>
       <label class="consent"><input type="checkbox" id="consent" required>
         <span>J'accepte que mes informations servent uniquement à traiter ma demande et à me recontacter.</span></label>
-      <button class="btn btn-soleil" type="submit" id="btn-envoyer">Envoyer ma demande</button>
+      <button class="btn btn-soleil" type="submit" id="btn-envoyer">Envoyer ma demande de devis</button>
       <div class="retour" id="retour" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -192,7 +222,7 @@
       </div>
       <div>
         <h3>Contact</h3>
-        <p>📞 <a id="pied-tel" href="#"></a><br>✉️ <a id="pied-email" href="#"></a></p>
+        <p><a id="pied-tel" href="#"></a><br><a id="pied-email" href="#"></a><br><a href="contact.html">Tous nos contacts</a></p>
       </div>
       <div>
         <h3>Horaires</h3>
@@ -212,8 +242,8 @@
 </footer>
 
 <div class="barre-mobile">
-  <a class="btn btn-contour" id="mob-tel" href="#">📞 Appeler</a>
-  <a class="btn btn-soleil" href="#rdv">Prendre rendez-vous</a>
+  <a class="btn btn-contour" id="mob-tel" href="#">Appeler</a>
+  <a class="btn btn-soleil" href="#rdv">Demander un devis</a>
 </div>
 
 <script src="config.js"></script>
