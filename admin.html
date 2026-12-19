@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261218c">
+  <link rel="stylesheet" href="style.css?v=20261219a">
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
@@ -70,7 +70,7 @@
   </div>
 </div>
 
-<script src="config.js?v=20261218c"></script>
+<script src="config.js?v=20261219a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
@@ -186,7 +186,22 @@
     var i = toutes.findIndex(function (x) { return x.id === id; });
     if (i >= 0) toutes[i] = r.data[0];
     afficher();
+    if (C.sms_auto && (champs.statut === 'validee' || champs.statut === 'refusee')) prevenirClient(r.data[0]);
     return true;
+  }
+
+  // ---------- SMS automatique au client (fonction Supabase + Brevo) ----------
+  async function prevenirClient(d) {
+    retour('retour-liste', 'ok', 'Envoi du SMS à ' + d.nom + '…');
+    try {
+      var r = await sb.functions.invoke('prevenir-client', { body: { id: d.id } });
+      var res = r.data || {};
+      if (!r.error && res.envoye) { retour('retour-liste', 'ok', '✓ SMS envoyé à ' + d.nom + '.'); return; }
+      var raison = res.raison || (r.error && r.error.message) || 'erreur inconnue';
+      retour('retour-liste', 'erreur', 'SMS automatique non envoyé (' + raison + '). Utilisez le bouton SMS de la demande.');
+    } catch (e) {
+      retour('retour-liste', 'erreur', 'SMS automatique non envoyé. Utilisez le bouton SMS de la demande.');
+    }
   }
 
   // ---------- Affichage ----------

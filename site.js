@@ -115,18 +115,31 @@
     var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(C.centre_lat * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.sqrt(a));
   }
+  var cacheAdr = {};
   async function chercherAdresse(q, limite) {
-    var p = 'q=' + encodeURIComponent(q) + '&limit=' + limite + '&autocomplete=1&lat=' + C.centre_lat + '&lon=' + C.centre_lon;
+    q = q.replace(/[-']/g, ' ').replace(/\s+/g, ' ').trim();
+    var cle = q.toLowerCase() + '|' + limite;
+    if (cacheAdr[cle]) return cacheAdr[cle];
+    var p = 'q=' + encodeURIComponent(q) + '&limit=' + Math.max(limite, 8) + '&autocomplete=1&lat=' + C.centre_lat + '&lon=' + C.centre_lon;
     var urls = ['https://data.geopf.fr/geocodage/search?' + p, 'https://api-adresse.data.gouv.fr/search/?' + p];
     for (var i = 0; i < urls.length; i++) {
       try {
         var r = await fetch(urls[i]);
         if (!r.ok) continue;
         var j = await r.json();
-        return (j.features || []).map(function (f) {
+        var res = (j.features || []).map(function (f) {
           var c = f.geometry.coordinates;
           return { label: f.properties.label, ville: f.properties.city || '', lat: c[1], lon: c[0], km: distanceKm(c[1], c[0]), score: f.properties.score || 0 };
         });
+        // Les adresses de la zone passent devant, puis par pertinence
+        var meilleur = res.reduce(function (m, a) { return Math.max(m, a.score); }, 0);
+        res.sort(function (a, b) {
+          var za = a.km <= RAYON && a.score >= meilleur * 0.6, zb = b.km <= RAYON && b.score >= meilleur * 0.6;
+          return za !== zb ? (za ? -1 : 1) : b.score - a.score;
+        });
+        res = res.slice(0, limite);
+        cacheAdr[cle] = res;
+        return res;
       } catch (e) {}
     }
     return null; // service indisponible
@@ -177,7 +190,7 @@
         var res = await chercherAdresse(q, 6);
         if (n !== reqNo || res === null) return;
         montrerListe(res);
-      }, 220);
+      }, 320);
     });
     champAdr.addEventListener('keydown', function (ev) {
       if (listeAdr.hidden) return;
