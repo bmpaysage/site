@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261219a">
+  <link rel="stylesheet" href="site.css?v=20261228a">
 </head>
 <body>
 
@@ -49,6 +49,7 @@
     <a class="marque" href="index.html"><img src="logo.png" alt=""><span data-cfg="entreprise">BM Paysages</span></a>
     <nav class="menu" aria-label="Menu principal">
       <a href="#services">Services</a>
+      <a href="#contrats">Contrats</a>
       <a href="#realisations">Réalisations</a>
       <a href="contact.html">Contact</a>
       <a class="btn btn-soleil" href="#rdv">Demander un devis</a>
@@ -107,6 +108,68 @@
       <p>Tonte, taille de haies, désherbage, débroussaillage : ces petits travaux de jardinage chez vous ouvrent droit à un <b>crédit d'impôt de 50 %</b> (services à la personne), dans la limite de 5 000 € de dépenses par an et par foyer. Une prestation de 100 € vous revient donc à 50 €.</p>
       <p class="impot-note">Seuls les travaux d'entretien sont concernés. On vous précise sur chaque devis ce qui y a droit, selon les règles en vigueur.</p>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="contrats">
+  <div class="cont">
+    <div class="tete">
+      <h2>Nos contrats d'entretien</h2>
+      <p>Votre jardin entretenu d'avril à octobre, sans y penser. Prix indicatifs, ajustés à votre jardin après une visite gratuite.</p>
+    </div>
+    <div class="periode" role="radiogroup" aria-label="Afficher les prix">
+      <button type="button" role="radio" aria-checked="true" data-periode="mois">Par mois</button>
+      <button type="button" role="radio" aria-checked="false" data-periode="an">Par an</button>
+    </div>
+    <div class="formules">
+      <article class="formule">
+        <h3>Essentiel</h3>
+        <ul>
+          <li>2 tontes par mois, d'avril à octobre</li>
+          <li>Ramassage et évacuation des déchets verts</li>
+        </ul>
+        <div class="prix">
+          <p class="prix-de">à partir de</p>
+          <p class="prix-montant" data-mois="160 €" data-an="1 120 €">160 €</p>
+          <p class="prix-unite" data-mois="par mois, sur 7 mois" data-an="par an">par mois, sur 7 mois</p>
+          <p class="prix-net">Après crédit d'impôt : <b data-mois="80 € / mois" data-an="560 € / an">80 € / mois</b></p>
+        </div>
+        <button type="button" class="btn btn-contour formule-btn" data-formule="Essentiel">Demander un devis</button>
+      </article>
+      <article class="formule formule-star">
+        <p class="formule-badge">Le plus choisi</p>
+        <h3>Confort</h3>
+        <ul>
+          <li>Tout l'Essentiel</li>
+          <li>1 taille des haies et arbustes par an</li>
+          <li>Évacuation des déchets de taille</li>
+        </ul>
+        <div class="prix">
+          <p class="prix-de">à partir de</p>
+          <p class="prix-montant" data-mois="209 €" data-an="1 460 €">209 €</p>
+          <p class="prix-unite" data-mois="par mois, sur 7 mois" data-an="par an">par mois, sur 7 mois</p>
+          <p class="prix-net">Après crédit d'impôt : <b data-mois="104 € / mois" data-an="730 € / an">104 € / mois</b></p>
+        </div>
+        <button type="button" class="btn btn-soleil formule-btn" data-formule="Confort">Demander un devis</button>
+      </article>
+      <article class="formule">
+        <h3>Complet</h3>
+        <ul>
+          <li>Tout le Confort</li>
+          <li>Une 2<sup>e</sup> taille dans l'année</li>
+          <li>Désherbage des massifs chaque mois</li>
+          <li>Nettoyage d'automne</li>
+        </ul>
+        <div class="prix">
+          <p class="prix-de">à partir de</p>
+          <p class="prix-montant" data-mois="339 €" data-an="2 375 €">339 €</p>
+          <p class="prix-unite" data-mois="par mois, sur 7 mois" data-an="par an">par mois, sur 7 mois</p>
+          <p class="prix-net">Après crédit d'impôt : <b data-mois="170 € / mois" data-an="1 188 € / an">170 € / mois</b></p>
+        </div>
+        <button type="button" class="btn btn-contour formule-btn" data-formule="Complet">Demander un devis</button>
+      </article>
+    </div>
+    <p class="formules-note">Pas de massifs ? Pas de haie ? On adapte la formule à votre jardin : vous ne payez que ce qui est fait.</p>
   </div>
 </section>
 
@@ -265,9 +328,9 @@
   <a class="btn btn-soleil" href="#rdv">Demander un devis</a>
 </div>
 
-<script src="config.js?v=20261219a"></script>
+<script src="config.js?v=20261228a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="site.js?v=20261219a"></script>
-<script src="stats.js?v=20261219a"></script>
+<script src="site.js?v=20261228a"></script>
+<script src="stats.js?v=20261228a"></script>
 </body>
 </html>

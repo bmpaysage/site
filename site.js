@@ -276,3 +276,34 @@
     }
   });
 })();
+
+// ---------- Contrats d'entretien : prix au mois / a l'annee + devis ----------
+(function () {
+  var boutons = document.querySelectorAll('.periode button');
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-periode');
+      boutons.forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('#contrats [data-' + p + ']').forEach(function (el) { el.textContent = el.getAttribute('data-' + p); });
+    });
+  });
+  document.querySelectorAll('.formule-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sel = document.getElementById('service');
+      var msg = document.getElementById('message');
+      if (sel) {
+        var ok = Array.prototype.some.call(sel.options, function (o) { return o.value === "Contrat d'entretien"; });
+        if (ok) sel.value = "Contrat d'entretien";
+      }
+      var ligne = 'Formule souhaitée : ' + b.getAttribute('data-formule');
+      if (msg && msg.value.indexOf('Formule souhaitée') === -1) msg.value = ligne + (msg.value ? '\n' + msg.value : '');
+      else if (msg) msg.value = msg.value.replace(/Formule souhaitée : \S+/, ligne);
+      if (window.bmStat) window.bmStat('clic_devis');
+      var rdv = document.getElementById('rdv');
+      if (rdv) rdv.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      var champ = document.getElementById('champ-service');
+      if (champ) { champ.classList.remove('flash'); void champ.offsetWidth; champ.classList.add('flash'); }
+      setTimeout(function () { var n = document.getElementById('nom'); if (n) n.focus({ preventScroll: true }); }, 600);
+    });
+  });
+})();

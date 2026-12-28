@@ -268,3 +268,25 @@ a.carte-c:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,4
 .ville-galerie img { aspect-ratio: 4 / 3; object-fit: cover; }
 @media (max-width: 700px) { .ville-galerie { grid-template-columns: 1fr; } }
 .ville-fin { margin-top: 36px; }
+
+/* --- Contrats d'entretien --- */
+.periode { display: inline-flex; background: var(--vert-clair); border-radius: 999px; padding: 4px; margin: 0 0 28px; }
+.periode button { font: inherit; font-weight: 700; border: 0; background: none; color: var(--doux); padding: .55em 1.3em; border-radius: 999px; cursor: pointer; }
+.periode button[aria-checked="true"] { background: var(--nuit); color: #fff; }
+.periode button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.formules { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; align-items: stretch; }
+.formule { position: relative; display: flex; flex-direction: column; background: var(--blanc); border: 1px solid var(--ligne); border-radius: 22px; padding: 30px 26px 26px; }
+.formule-star { border: 3px solid var(--orange); }
+.formule-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); margin: 0; background: var(--orange); color: #fff; font-weight: 800; font-size: .85rem; padding: .3em 1em; border-radius: 999px; white-space: nowrap; }
+.formule h3 { font-size: 1.7rem; margin-bottom: 14px; }
+.formule ul { margin: 0 0 20px; padding-left: 1.1em; color: var(--texte); }
+.formule li { margin-bottom: 6px; }
+.prix { margin-top: auto; border-top: 1px solid var(--ligne); padding-top: 18px; margin-bottom: 18px; }
+.prix p { margin: 0; }
+.prix-de, .prix-unite { color: var(--doux); font-size: .92rem; }
+.prix-montant { font-family: var(--titre); font-weight: 600; font-size: 2.6rem; line-height: 1.1; color: var(--nuit); }
+.prix-net { margin-top: 12px !important; background: var(--vert-clair); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+.prix-net b { color: var(--vert); white-space: nowrap; }
+.formule-btn { width: 100%; justify-content: center; }
+.formules-note { margin-top: 22px; color: var(--doux); }
+@media (max-width: 900px) { .formules { grid-template-columns: 1fr; gap: 30px; } }
